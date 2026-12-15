@@ -1,0 +1,412 @@
+###################################################################
+#      Konfiguracja zmiennych dostępnych w loggerze:
+#      Dostepne zmienne: {MESSAGE}, {PREFIX}
+###################################################################
+
+logger:
+  prefix: "&8[&d&lS&f&lG&8]&r &8→&r"
+  success: "&a&lSukces!&r &8→ &f{MESSAGE}"
+  info: "&d&lInformacja!&r &8→ &f{MESSAGE}"
+  warning: "&d&lUwaga!&r &8→ &f{MESSAGE}"
+  error: "&c&lBlad!&r &8→ &f{MESSAGE}"
+  default: "{PREFIX} &f{MESSAGE}"
+
+###################################################################
+#      Konfiguracja wiadomosci dostepnych w handlerze komend:
+#      Dostepne zmienne: BRAK
+###################################################################
+
+commandHandler:
+  only_player: "Tylko gracz może używać tej komendy!"
+  player_not_found: "Nie znaleziono gracza o tym nicku!"
+  no_permission: "Nie masz odpowiednich uprawnień do użycia tej komendy."
+
+
+helpop:
+  # link do webhooka discord :P
+  webhook-url: "https://discord.com/api/webhooks/1580491592417157120/ZjUQ--3phaCUFuJmUyk55suKIObMNibAUQ-L1kW3__xo9uNYA4pl6t3z1J9VXWg3ymd4"
+  cooldown: 60
+
+###################################################################
+#      Kontrola czatu...
+#      Dostepne zmienne: BRAK
+###################################################################
+
+chat:
+  enabled: true
+
+###################################################################
+#      Ustawienia teleportacji...
+#      Dostepne zmienne: {TIME}
+###################################################################
+
+teleport:
+  tpa-cooldown: 5
+  request-expiration: 60
+
+  delay:
+    enabled: true
+    seconds: 5
+
+    cancel-on:
+      move: true
+      damage: true
+      death: true
+
+    effects:
+      blindness: true
+      nausea: true
+
+    actionbar:
+      enabled: true
+      message: "&d&lTeleportacja! &8→ &fNastąpi za &d{TIME}s&f..."
+      cancelled: "&d&lTeleportacja! &8→ &cTeleportacja została anulowana!"
+      success: "&d&lTeleportacja! &8→ &aTeleportacja zakończona!"
+
+  spawn:
+    # Lokalizacja zostanie zapisana przez /setspawn
+    # Nie zmieniaj ręcznie, jeśli używasz komendy.
+    world: world
+    x: 0.5
+    y: 64.0
+    z: 0.5
+    yaw: 0.0
+    pitch: 0.0
+
+rtp:
+  # Świat, w którym ma działać RTP.
+  # Pusta wartość oznacza aktualny świat gracza.
+  world: "world"
+
+  # Środek losowania
+  center-x: 0
+  center-z: 0
+
+  # Minimalna i maksymalna odległość od środka
+  min-radius: 500
+  max-radius: 5000
+
+  # Liczba prób znalezienia bezpiecznego miejsca
+  attempts: 30
+
+###################################################################
+#      Konfiguracja anty combatloga:
+#      Dostepne zmienne: {TIME}
+###################################################################
+
+combatlog:
+  enabled: true
+
+  # Czas walki w sekundach
+  time: 30
+
+  # Kara za wylogowanie:
+  # DEATH - śmierć po ponownym wejściu
+  # CLEAR_INVENTORY - utrata ekwipunku przy wyjściu
+  punishment: DEATH
+
+  # Komendy blokowane podczas walki
+  blocked-commands:
+    - spawn
+    - home
+    - tpa
+    - tpahere
+    - warp
+    - back
+    - rtp
+    - fly
+    - god
+
+  # ActionBar
+  actionbar:
+    enabled: true
+    message: "&d&lWalka! &8→ &fKoniec walki za &d{TIME}s"
+
+  # Wiadomości
+  messages:
+    combat-start: "&d&lUwaga!&r &8→ &cRozpocząłeś walkę! &fNie wylogowuj się!"
+    combat-end: "&d&lInformacja!&r &8→ &aWalka zakończona. Możesz już bezpiecznie wyjść."
+    combat-quit: "&cWylogowałeś się podczas walki!"
+    teleport-blocked: "&cNie możesz teleportować się podczas walki!"
+    command-blocked: "&cTa komenda jest zablokowana podczas walki!"
+
+###################################################################
+#      Konfiguracja listenerów:
+#      Dostepne zmienne: {PLAYER}, {IP_ADDRESS}
+###################################################################
+
+join:
+  broadcast_enabled: true
+  broadcast_only_for_admin: true
+  broadcast_message: "&8[&c&lADMIN-INFO&8] &8→ &fGracz &d{PLAYER} &fdolaczyl na serwer! &8(&7IP: &d{IP_ADDRESS}&8)"
+quit:
+  broadcast_enabled: true
+  broadcast_only_for_admin: true
+  broadcast_message: "&8[&c&lADMIN-INFO&8] &8→ &fGracz &d{PLAYER} &fwyszedl z serwera! &8(&7IP: &d{IP_ADDRESS}&8)"
+
+###################################################################
+#      Konfiguracja dostepnych komend:
+#      Dostepne globalnie zmienne: {PREFIX}
+###################################################################
+
+commands:
+  tools:
+    anvil: "Otwarto kowadlo!"
+    enderchest: "Otwarto enderchesta!"
+    workbench: "Otwarto crafting!"
+
+  vanish:
+    enabled: " &8→ &aVanish został włączony!"
+    disabled: " &8→ &cVanish został wyłączony!"
+    actionbar: "&d&lVanish &8→ &aAktywny &8| &7Jesteś niewidzialny!"
+
+  time:
+    subtitle: "&fZmieniono czas na &d{TIME}"
+    time_type:
+      time_day: "Dzień"
+      time_night: "Noc"
+
+  spawn:
+    not-set: " &8→ &cSpawn nie został jeszcze ustawiony!"
+    started: " &8→ &aRozpoczęto teleportację na spawn!"
+    set: " &8→ &aPomyślnie ustawiono spawn serwera!"
+    already-teleporting: " &8→ &cJuż jesteś w trakcie teleportacji!"
+
+  rtp:
+    world-not-found: " &8→ &cNie znaleziono świata skonfigurowanego dla RTP!"
+    not-found: " &8→ &cNie udało się znaleźć bezpiecznej lokalizacji. Spróbuj ponownie!"
+    already-teleporting: " &8→ &cJuż jesteś w trakcie teleportacji!"
+
+  general:
+    player-not-found: " &8→ &cNie znaleziono takiego gracza!"
+    player-offline: " &8→ &cTen gracz jest offline!"
+    self: " &8→ &cNie możesz wykonać tej czynności na sobie!"
+
+  helpop:
+    sent: " &8→ &aTwoje zgłoszenie zostało wysłane do administracji!"
+    cooldown: " &8→ &cMusisz poczekać jeszcze &e{TIME}s &cprzed kolejnym zgłoszeniem!"
+    webhook-not-configured: " &8→ &cSystem HelpOP nie jest obecnie skonfigurowany!"
+    send-error: " &8→ &cNie udało się wysłać zgłoszenia. Spróbuj później!"
+    admin-notification: "&8[&c&lHELPOP&8] &d{PLAYER} &8→ &f{MESSAGE}"
+
+  homes:
+    set: " &8→ &aDom &e{NAME} &azostał zapisany!"
+    deleted: " &8→ &aDom &e{NAME} &azostał usunięty!"
+    not-found: " &8→ &cNie znaleziono domu &e{NAME}&c!"
+    empty: " &8→ &cNie masz jeszcze żadnych zapisanych domów!"
+    limit: " &8→ &cOsiągnąłeś limit domów! Maksymalnie: &e{LIMIT}"
+    invalid-name: " &8→ &cNieprawidłowa nazwa! Dozwolone: litery, cyfry, _ i - (maks. 16 znaków)."
+    save-error: " &8→ &cNie udało się zapisać domu!"
+    already-teleporting: " &8→ &cJesteś już w trakcie teleportacji!"
+    list-header: "&8&m----------&r &dTwoje domy &8&m----------"
+    list-entry: "&8» &d{NAME} &8- &8(&f{X}, {Y}, {Z}&8)"
+    list-footer: "&7Zapisane domy: &d{CURRENT}&8/&d{LIMIT}"
+
+  msg:
+    sender: "&8[&dJa &7→ &f{PLAYER}&8] &f{MESSAGE}"
+    receiver: "&8[&d{PLAYER} &7→ &fJa&8] &f{MESSAGE}"
+    no-reply: " &8→ &cNie masz komu odpowiedzieć!"
+    ignored-by-target: " &8→ &cTen gracz ignoruje Twoje wiadomości!"
+
+  ignore:
+    added: " &8→ &fDodano gracza &d{PLAYER} &fdo ignorowanych!"
+    removed: " &8→ &fUsunięto gracza &d{PLAYER} &fz ignorowanych!"
+
+  ignorelist:
+    header: "&8&m------------&r &dIgnorowani gracze &8&m------------"
+    entry: "&8- &f{PLAYER}"
+    footer: "&8&m-----------------------------------------"
+
+  tp:
+    success: "&fTeleportowano do gracza &d{PLAYER}&f!"
+
+  tpall:
+    success: "&fTeleportowano &d{AMOUNT} &fgraczy!"
+    broadcast: "&fZostałeś teleportowany do &dAdministratora&f!"
+
+  tphere:
+    success: "&fPrzywołano gracza &d{PLAYER}&f!"
+    target: "&fZostałeś teleportowany do &d{PLAYER}&f!"
+
+  tpa:
+    sent: " &8→ &fWysłano prośbę o teleportację do &d{PLAYER}&f!"
+    received: " &8→ &fGracz &d{PLAYER} &fchce się do Ciebie teleportować. &d/tpaccept &8| &c/tpadeny"
+    cooldown: " &8→ &cMusisz poczekać przed wysłaniem kolejnej prośby!"
+    already-active: " &8→ &cTy lub ten gracz macie już aktywną prośbę TPA!"
+    disabled: " &8→ &cTen gracz ma wyłączone prośby TPA!"
+    no-request: " &8→ &cNie masz żadnej aktywnej prośby TPA!"
+    error: " &8→ &cNie udało się wykonać operacji TPA!"
+
+  tpaccept:
+    success: " &8→ &aZaakceptowano prośbę TPA!"
+    target: " &8→ &aGracz &f{PLAYER}&a zaakceptował Twoją prośbę!"
+
+  tpadeny:
+    success: " &8→ &cOdrzucono prośbę TPA!"
+    target: " &8→ &cGracz &f{PLAYER} &codrzucił Twoją prośbę!"
+
+  toggletpa:
+    usage: " &8→ &fUżycie: &d/toggletpa <on/off>"
+    enabled: " &8→ &aWłączono otrzymywanie próśb TPA!"
+    disabled: " &8→ &cWyłączono otrzymywanie próśb TPA!"
+
+  sgcore:
+    messages:
+      console: "Ta komenda jest tylko dla graczy!"
+      reload_success: "{PREFIX} &aPomyslnie przeladowano plugin!"
+      soon: "{PREFIX} &fFunkcja bedzie dostepna wkrotce..."
+
+    gui:
+      title: "&8SG-Core - Zarzadzanie..."
+      size: 27
+
+      # Dostepne zmienne: {VERSION}, {ONLINE}
+      items:
+        reload:
+          material: EMERALD
+          slot: 11
+          name: "&a&lReload pluginu"
+          lore:
+            - "&fPrzeładuj konfigurację pluginu."
+            - "&fOdśwież wszystkie pliki YAML."
+            - ""
+            - "&dKliknij, aby wykonać!"
+
+        info:
+          material: BOOK
+          slot: 13
+          name: "&d&lInformacje"
+          lore:
+            - "&fInformacje o pluginie."
+            - "&fWersja: &d{VERSION}"
+            - "&fGracze online: &d{ONLINE}"
+            - ""
+            - "&dKliknij, aby zobaczyć!"
+
+        settings:
+          material: COMPARATOR
+          slot: 15
+          name: "&d&lUstawienia"
+          lore:
+            - "&fZarządzanie ustawieniami serwera."
+            - ""
+            - "&dKliknij, aby zobaczyć!"
+
+        close:
+          material: BARRIER
+          slot: 22
+          name: "&c&lZamknij"
+          lore:
+            - "&fZamknij panel administracyjny."
+    settings:
+      title: "&8SG-Core - Ustawienia serwerowe..."
+      size: 27
+
+      status:
+        enabled: "&d&lON"
+        disabled: "&c&lOFF"
+
+      items:
+        chat:
+          slot: 11
+          material-enabled: LIME_DYE
+          material-disabled: RED_DYE
+          name: "&d&lKontrola czatu"
+          lore:
+            - ""
+            - "&fZarządzanie czatem serwera."
+            - ""
+            - "&fStatus: {STATUS}"
+            - ""
+            - "&dKliknij, aby zmienić!"
+
+        combatlog:
+          slot: 13
+          material-enabled: DIAMOND_SWORD
+          material-disabled: IRON_SWORD
+          name: "&d&lCombatLog"
+          lore:
+            - ""
+            - "&fSystem ochrony podczas walki."
+            - ""
+            - "&fStatus: {STATUS}"
+            - ""
+            - "&dKliknij, aby zmienić!"
+
+        close:
+          slot: 22
+          material: BARRIER
+          name: "&c&lZamknij"
+          lore:
+            - "&fZamknij ustawienia serwera."
+
+  # Dostepne zmienne: {GAMEMODE}
+  gamemode:
+    subtitle: "&fZmieniono tryb gry na: &d{GAMEMODE}"
+    console: "Tylko gracz może zmienić gamemode na sobie!"
+    mode_placeholder:
+      survival: "Przetrwanie"
+      creative: "Kreatywny"
+      adventure: "Przygodowy"
+      spectator: "Obserwator"
+  fly:
+    subtitle: "&fZmieniono tryb latania na: {FLY_STATUS}"
+    placeholders:
+      fly_enabled: "&d&lON"
+      fly_disabled: "&c&lOFF"
+  speed:
+    error: "Wystapil blad podczas parsowania poziomu predkosci. Sprawdz czy poziom jest liczba!"
+    error_level_to_high: "Poziom predkosci jest za wysoki! Maksymalny to: 10"
+    success: "&fPomyslnie zmieniono predkosc!"
+  ping:
+    # dostepne zmienne {IP}, {PORT}, {PING}, {PLAYER}
+
+    success:
+      - " "
+      - "&8&m--------------------------------"
+      - "&d&lInformacje! &8- &fGracz &d{PLAYER}"
+      - "&8- &fAdres IP: &d{IP}"
+      - "&8- &fPort: &d{PORT}"
+      - "&8- &fPing: &d{PING}"
+      - "&8&m--------------------------------"
+      - " "
+  god:
+    subtitle: "&fUstawiono niesmiertelnosc na: {GOD_STATUS}"
+    placeholders:
+      god_enabled: "&d&lON"
+      god_disabled: "&c&lOFF"
+  feed:
+    subtitle: "&a&nPomyslnie uzupelniono glod!"
+  heal:
+    subtitle: "&a&nPomyslnie uleczono!"
+  broadcast:
+    success: "Wyslano ogloszenie!"
+    error_empty_message: "Podaj wiadomosc!"
+    types:
+      chat:
+        - " "
+        - "&8&m------&r &d&lOgloszenie!&r &8&m------"
+        - " "
+        - "{MESSAGE}"
+        - " "
+      broadcast_title: "&d&lOgloszenie!"
+      broadcast_subtitle: "&d&lOgloszenie!"
+      actionbar: "&d&lOgloszenie! &8→&r {MESSAGE}"
+  chat:
+    enabled:
+      - ""
+      - "&8&m--------------------------------"
+      - "&d&lZarzadzanie czatem."
+      - "&fCzat zostal ponownie &d&nwlaczony&f!"
+      - "&8&m--------------------------------"
+      - ""
+    disabled: " &8→ &fCzat zostal wylaczony przez &d{ADMIN}&f! Powod: &d{REASON}"
+    cleared:
+      - "&8&m--------------------------------"
+      - "&d&lZarzadzanie czatem."
+      - "&7Czat został &d&nwyczyszczony&r!"
+      - "&8&m--------------------------------"
+    chat-disabled: "&cCzat jest obecnie wyłączony!"
+    success_enabled: "Wlaczono czat!"
+    success_disabled: "Wylaczono czat!"
+    success_cleared: "Wyczyszczono czat!"

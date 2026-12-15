@@ -1,0 +1,9 @@
+name: SG-Core
+description: $description
+version: '1.0'
+
+main: me.kub0vvik.sgcore.Sgcore
+api-version: '1.21'
+
+authors: [ kub0vv_ ]
+load: STARTUP
