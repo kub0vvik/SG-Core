@@ -34,10 +34,15 @@ jobs:
       - name: Build plugin
         run: chmod +x gradlew && ./gradlew clean shadowJar
 
+      - name: List generated JAR files
+        run: |
+          echo "Generated files:"
+          find build/libs -maxdepth 1 -type f -name "*.jar" -print
+
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
         with:
           name: SGCore
-          path: build/libs/*-all.jar
+          path: build/libs/*.jar
           if-no-files-found: error
           retention-days: 14
