@@ -1,0 +1,155 @@
+# SGCore - ekonomia, sklep i rynek graczy
+settings:
+  enabled: true
+economy:
+  currency-symbol: "$"
+  starting-balance: 0.0
+market:
+  fee-percent: 5.0 # prowizja pobierana od sprzedawcy
+  max-active-listings: 20
+  listing-expire-hours: 0 # 0 = bez wygasania
+gui:
+  filler:
+    enabled: true
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+  main:
+    title: "&8&lSKLEP &8» &7Menu główne"
+    rows: 5
+    weapons:
+      material: DIAMOND_SWORD
+      name: "&c&lPRZEDMIOTY BOJOWE"
+      lore: ["&7Broń i wyposażenie.", "", "&eKliknij, aby otworzyć!"]
+      slot: 11
+    decorations:
+      material: BRICKS
+      name: "&6&lBLOKI DEKORACYJNE"
+      lore: ["&7Bloki do budowania.", "", "&eKliknij, aby otworzyć!"]
+      slot: 13
+    sell:
+      material: RAW_IRON
+      name: "&a&lSPRZEDAJ PRZEDMIOTY"
+      lore: ["&7Sprzedawaj rudy i surowce.", "", "&eKliknij, aby otworzyć!"]
+      slot: 15
+    market:
+      material: BARREL
+      name: "&b&lRYNEK GRACZY"
+      lore: ["&7Oferty innych graczy.", "", "&eKliknij, aby przeglądać!"]
+      slot: 29
+    stats:
+      material: GOLD_INGOT
+      name: "&e&lSTATYSTYKI"
+      lore: ["&7Twoje finanse i handel.", "", "&eKliknij, aby zobaczyć!"]
+      slot: 33
+  weapons:
+    title: "&8Sklep &8» &cPrzedmioty bojowe"
+    rows: 5
+  decorations:
+    title: "&8Sklep &8» &6Bloki dekoracyjne"
+    rows: 5
+  sell-ores:
+    title: "&8Sklep &8» &aSprzedaż surowców"
+    rows: 5
+  market:
+    title: "&8Rynek graczy &7- strona {PAGE}"
+    previous: {material: ARROW, name: "&ePoprzednia strona"}
+    next: {material: ARROW, name: "&eNastępna strona"}
+    own: {material: PLAYER_HEAD, name: "&bTwoje oferty", lore: ["&7Anulowanie: &f/sklep anuluj <id>"]}
+  stats:
+    title: "&8Twoje statystyki ekonomii"
+items:
+  weapons:
+    iron_sword:
+      material: IRON_SWORD
+      name: "&fŻelazny miecz"
+      lore: ["&7Solidna broń na początek."]
+      amount: 1
+      price: 250
+      slot: 10
+    shield:
+      material: SHIELD
+      name: "&fTarcza"
+      amount: 1
+      price: 180
+      slot: 12
+    bow:
+      material: BOW
+      name: "&fŁuk"
+      amount: 1
+      price: 220
+      slot: 14
+    arrow:
+      material: ARROW
+      name: "&fStrzały"
+      amount: 16
+      price: 80
+      slot: 16
+  decorations:
+    stone_bricks:
+      material: STONE_BRICKS
+      name: "&7Kamienne cegły"
+      amount: 64
+      price: 120
+      slot: 10
+    spruce_planks:
+      material: SPRUCE_PLANKS
+      name: "&6Deski świerkowe"
+      amount: 64
+      price: 90
+      slot: 12
+    glass:
+      material: GLASS
+      name: "&fSzkło"
+      amount: 64
+      price: 100
+      slot: 14
+    lantern:
+      material: LANTERN
+      name: "&eLatarnia"
+      amount: 16
+      price: 160
+      slot: 16
+  sell-ores:
+    raw_iron:
+      material: RAW_IRON
+      name: "&fSurowe żelazo x16"
+      amount: 16
+      price: 90
+      slot: 10
+    raw_gold:
+      material: RAW_GOLD
+      name: "&6Surowe złoto x16"
+      amount: 16
+      price: 140
+      slot: 12
+    diamond:
+      material: DIAMOND
+      name: "&bDiament x1"
+      amount: 1
+      price: 180
+      slot: 14
+    emerald:
+      material: EMERALD
+      name: "&aSzmaragd x1"
+      amount: 1
+      price: 120
+      slot: 16
+messages:
+  disabled: "&cSklep jest obecnie wyłączony."
+  balance: "&8[&6Ekonomia&8] &7Twoje saldo: &e{BALANCE}"
+  bought: "&aZakup zakończony pomyślnie!"
+  buy-failed: "&cNie udało się kupić przedmiotu. Sprawdź saldo i konfigurację."
+  sold: "&aPrzedmioty zostały sprzedane!"
+  sell-failed: "&cNie masz wymaganej liczby przedmiotów lub oferta jest błędna."
+  not-enough-money: "&cNie masz wystarczającej ilości pieniędzy."
+  invalid-payment: "&cNieprawidłowy gracz lub kwota."
+  paid: "&aWysłano &e{AMOUNT} &agraczowi &f{PLAYER}&a."
+  received: "&aOtrzymano &e{AMOUNT} &aod gracza &f{PLAYER}&a."
+  listing-created: "&aWystawiono przedmiot! ID: &e{ID} &7Cena: &6{PRICE}"
+  listing-failed: "&cNie udało się wystawić przedmiotu. Trzymaj przedmiot w głównej ręce i podaj cenę większą od zera."
+  listing-cancelled: "&aOferta została anulowana, przedmiot zwrócono do ekwipunku."
+  listing-cancel-failed: "&cNie znaleziono Twojej oferty."
+  market-bought: "&aZakupiono ofertę z rynku!"
+  market-buy-failed: "&cNie udało się kupić oferty. Może być Twoja, usunięta lub nie masz pieniędzy."
+  invalid-number: "&cPodaj prawidłowy numer."
+  reloaded: "&aPrzeładowano shop.yml."

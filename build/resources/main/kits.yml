@@ -1,0 +1,55 @@
+# Wszystkie czasy cooldownów podawane są w sekundach. 0 = bez cooldownu.
+settings:
+  enabled: true
+  gui:
+    title: "&8Zestawy"
+    preview-title: "&8Zestawy &8» &e{KIT}"
+    rows: 5
+    show-without-permission: true
+    filler:
+      enabled: true
+      material: GRAY_STAINED_GLASS_PANE
+      name: " "
+      lore: []
+
+messages:
+  disabled: "&cSystem zestawów jest obecnie wyłączony."
+  no-permission: "&cNie posiadasz permisji do tego zestawu."
+  cooldown: "&cZestaw &e{KIT} &cmożesz odebrać za &e{TIME}&c."
+  claimed: "&aOdebrano zestaw &e{KIT}&a!"
+
+kits:
+  gracz:
+    enabled: true
+    permission: "sgcore.kits.gracz"
+    cooldown: 86400
+    display:
+      slot: 20
+      material: CHEST
+      name: "&aZestaw Gracza"
+      lore:
+        - "&7Podstawowy zestaw na start."
+        - ""
+        - "&eKliknij, aby zobaczyć zawartość!"
+    preview:
+      rows: 3
+      claim-slot: 22
+      claim-item:
+        material: LIME_DYE
+        name: "&aOdbierz zestaw"
+        lore:
+          - "&7Kliknij, aby odebrać zestaw."
+    items:
+      - material: STONE_SWORD
+        amount: 1
+        name: "&fMiecz Gracza"
+        lore:
+          - "&7Podstawowa broń"
+        slot: 10
+        enchantments: {}
+      - material: COOKED_BEEF
+        amount: 32
+        slot: 12
+      - material: OAK_PLANKS
+        amount: 64
+        slot: 14

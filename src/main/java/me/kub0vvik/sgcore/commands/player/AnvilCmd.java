@@ -1,7 +1,6 @@
 package me.kub0vvik.sgcore.commands.player;
 
 import me.kub0vvik.sgcore.Sgcore;
-import me.kub0vvik.sgcore.managers.UtilityManager;
 import me.kub0vvik.sgcore.utils.Logger;
 import me.kub0vvik.sgcore.utils.Utils;
 import me.kub0vvik.sgcore.utils.handlers.UtilityCommand;
@@ -10,8 +9,6 @@ import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryType;
-
-import java.util.Map;
 
 public class AnvilCmd extends UtilityCommand {
 

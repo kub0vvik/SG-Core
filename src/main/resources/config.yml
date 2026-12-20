@@ -24,7 +24,7 @@ commandHandler:
 
 helpop:
   # link do webhooka discord :P
-  webhook-url: "https://discord.com/api/webhooks/1580491592417157120/ZjUQ--3phaCUFuJmUyk55suKIObMNibAUQ-L1kW3__xo9uNYA4pl6t3z1J9VXWg3ymd4"
+  webhook-url: ""
   cooldown: 60
 
 ###################################################################

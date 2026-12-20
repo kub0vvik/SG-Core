@@ -5,12 +5,9 @@ import me.kub0vvik.sgcore.managers.TeleportManager;
 import me.kub0vvik.sgcore.utils.Logger;
 import me.kub0vvik.sgcore.utils.Utils;
 import me.kub0vvik.sgcore.utils.handlers.CommandBase;
-import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-
-import java.util.Map;
 
 public class SetSpawnCmd extends CommandBase {
     private final Sgcore plugin;

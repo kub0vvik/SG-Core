@@ -4,6 +4,10 @@ package me.kub0vvik.sgcore;
 import me.kub0vvik.sgcore.listeners.*;
 import me.kub0vvik.sgcore.managers.*;
 import me.kub0vvik.sgcore.utils.Logger;
+import me.kub0vvik.sgcore.kits.KitManager;
+import me.kub0vvik.sgcore.kits.KitGUI;
+import me.kub0vvik.sgcore.shop.ShopManager;
+import me.kub0vvik.sgcore.shop.ShopGUI;
 import me.kub0vvik.sgcore.utils.Utils;
 import me.kub0vvik.sgcore.utils.handlers.CommandHandler;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -14,6 +18,10 @@ public final class Sgcore extends JavaPlugin {
     public static CooldownManager cooldownManager;
     private EventManager eventManager;
     private CombatLogManager combatLogManager;
+    private KitManager kitManager;
+    private KitGUI kitGUI;
+    private ShopManager shopManager;
+    private ShopGUI shopGUI;
 
     @Override
     public void onEnable() {
@@ -32,6 +40,14 @@ public final class Sgcore extends JavaPlugin {
 
         // Home manager
         HomeManager.get(this);
+
+        // Kits
+        kitManager = new KitManager(this);
+        kitGUI = new KitGUI(this, kitManager);
+
+        // Economy / Shop
+        shopManager = new ShopManager(this);
+        shopGUI = new ShopGUI(this, shopManager);
 
         // Commands
         CommandHandler commandHandler = new CommandHandler(this);
@@ -55,7 +71,9 @@ public final class Sgcore extends JavaPlugin {
                 new PlayerQuitListener(this),
                 new ChatListener(this),
                 new TeleportListener(this),
-                new VanishListener(this)
+                new VanishListener(this),
+                kitGUI,
+                shopGUI
         );
 
         getLogger().info("SGCore zostal wlaczony!");
@@ -83,4 +101,12 @@ public final class Sgcore extends JavaPlugin {
     public CombatLogManager getCombatLogManager() {
         return combatLogManager;
     }
+
+    public KitManager getKitManager() { return kitManager; }
+
+    public KitGUI getKitGUI() { return kitGUI; }
+
+    public ShopManager getShopManager() { return shopManager; }
+
+    public ShopGUI getShopGUI() { return shopGUI; }
 }

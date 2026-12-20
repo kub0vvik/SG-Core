@@ -2,7 +2,6 @@ package me.kub0vvik.sgcore.utils.handlers;
 
 import me.kub0vvik.sgcore.Sgcore;
 import me.kub0vvik.sgcore.managers.VanishManager;
-import me.kub0vvik.sgcore.utils.handlers.CommandBase;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;

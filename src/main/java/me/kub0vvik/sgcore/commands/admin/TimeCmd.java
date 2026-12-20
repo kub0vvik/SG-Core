@@ -2,11 +2,8 @@
 package me.kub0vvik.sgcore.commands.admin;
 
 import me.kub0vvik.sgcore.Sgcore;
-import me.kub0vvik.sgcore.utils.Logger;
 import me.kub0vvik.sgcore.utils.Utils;
 import me.kub0vvik.sgcore.utils.handlers.CommandBase;
-import org.bukkit.Bukkit;
-import org.bukkit.GameMode;
 import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;

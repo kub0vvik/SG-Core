@@ -6,10 +6,6 @@ import me.kub0vvik.sgcore.utils.Logger;
 import me.kub0vvik.sgcore.utils.Utils;
 import me.kub0vvik.sgcore.utils.handlers.CommandBase;
 import me.kub0vvik.sgcore.utils.ChatUtil;
-
-import net.md_5.bungee.api.ChatMessageType;
-import net.md_5.bungee.api.chat.TextComponent;
-
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;

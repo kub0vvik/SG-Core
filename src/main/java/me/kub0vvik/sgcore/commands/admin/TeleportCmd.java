@@ -1,7 +1,6 @@
 package me.kub0vvik.sgcore.commands.admin;
 
 import me.kub0vvik.sgcore.Sgcore;
-import me.kub0vvik.sgcore.gui.SgcoreAdminGui;
 import me.kub0vvik.sgcore.utils.Logger;
 import me.kub0vvik.sgcore.utils.Utils;
 import me.kub0vvik.sgcore.utils.handlers.CommandBase;

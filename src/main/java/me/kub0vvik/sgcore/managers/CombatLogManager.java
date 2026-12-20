@@ -4,7 +4,6 @@ package me.kub0vvik.sgcore.managers;
 import me.kub0vvik.sgcore.Sgcore;
 import me.kub0vvik.sgcore.utils.Utils;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
 

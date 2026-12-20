@@ -6,8 +6,6 @@ import me.kub0vvik.sgcore.utils.handlers.UtilityCommand;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-import java.util.Map;
-
 public class ToggleTpaCmd extends UtilityCommand {
 
     public ToggleTpaCmd(Sgcore plugin) {

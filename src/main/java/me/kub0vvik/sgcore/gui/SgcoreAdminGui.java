@@ -178,6 +178,7 @@ public class SgcoreAdminGui implements Listener {
     private void reloadPlugin(Player player) {
 
         plugin.getMainConfig().reload();
+        if (plugin.getKitManager() != null) plugin.getKitManager().reload();
 
         // Tutaj możesz dodać przeładowanie pozostałych plików:
         // plugin.getMessages().reload();

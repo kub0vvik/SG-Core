@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   build:
-    name: Build SGCore
+    name: Build SGCore Beta
     runs-on: ubuntu-latest
 
     steps:
@@ -42,7 +42,7 @@ jobs:
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
         with:
-          name: SGCore
+          name: SGCore-BETA
           path: build/libs/*.jar
           if-no-files-found: error
           retention-days: 14

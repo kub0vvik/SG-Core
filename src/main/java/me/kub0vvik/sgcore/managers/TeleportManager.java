@@ -2,13 +2,10 @@
 package me.kub0vvik.sgcore.managers;
 
 import me.kub0vvik.sgcore.Sgcore;
-import me.kub0vvik.sgcore.utils.ChatUtil;
 import me.kub0vvik.sgcore.utils.Utils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitTask;
